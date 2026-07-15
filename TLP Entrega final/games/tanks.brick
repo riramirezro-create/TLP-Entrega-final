@@ -1,0 +1,86 @@
+# ==============================================================================
+# ARCHIVO DE DEFINICIÓN DE ENTIDADES Y EVENTOS (.brick)
+# Este archivo dicta las reglas, figuras y vida de los elementos del juego.
+# El compilador leerá esto y lo transformará en un .json para el motor gráfico.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# PARTE A: ENTIDADES BÁSICAS (Trabajo original de la compañera)
+# ------------------------------------------------------------------------------
+
+# 1. Definición del tanque del jugador principal.
+# Su TYPE es PLAYER. Tiene 5 puntos de vida (HP) y su matriz representa 
+# la silueta de un tanque mirando hacia arriba (3x3).
+DEFINE SHAPE PLAYER_TANK
+    TYPE PLAYER
+    COLOR GREEN
+    HP 5
+    MATRIX
+        010,
+        111,
+        101
+END
+
+# 2. Definición del enemigo básico.
+# Su TYPE es ENEMY. Tiene menor resistencia (2 HP) y su silueta 
+# es un tanque mirando hacia abajo (3x3).
+DEFINE SHAPE ENEMY_SCOUT
+    TYPE ENEMY
+    COLOR RED
+    HP 2
+    MATRIX
+        101,
+        111,
+        010
+END
+
+# ------------------------------------------------------------------------------
+# PARTE B: JEFE FINAL Y TRANSICIONES (Implementado para la entrega B)
+# ------------------------------------------------------------------------------
+
+# 3. Definición del Jefe Final (Fortaleza).
+# - TYPE BOSS: Etiqueta nueva (el compilador y runtime ahora la entienden).
+# - HP 25: A diferencia de un enemigo común, requiere múltiples impactos 
+#   del jugador (Parte C) para llegar a 0 y ganar el juego.
+# - MATRIX: Es una matriz 5x5, visualmente más imponente que los tanques normales.
+DEFINE SHAPE FINAL_BOSS
+    TYPE BOSS
+    COLOR BLACK
+    HP 25
+    MATRIX
+        11011,
+        11111,
+        01110,
+        11111,
+        10101
+END
+
+# 4. Bloque de Evento de Transición de Fase.
+# Instrucción condicional: Cuando el puntaje (score) en el runtime alcance 1000, 
+# el juego detendrá la oleada de enemigos (ENEMY) y ejecutará la acción SPAWN 
+# para invocar a la figura "FINAL_BOSS" en el campo de batalla.
+ON TARGET_SCORE 1000 :
+    SPAWN FINAL_BOSS
+END
+
+# ------------------------------------------------------------------------------
+# PARTE C: DISPARO Y COLISIONES (Implementado para la entrega C)
+# ------------------------------------------------------------------------------
+
+# 5. Definición del proyectil del jugador.
+# - TYPE BULLET: Indica que es un proyectil (no un tanque dibujado como entidad fija).
+# - COLOR YELLOW: Color amarillo para diferenciarlo de las balas enemigas (naranja/morado).
+# - HP 1: El proyectil desaparece en el primer impacto (resistencia mínima).
+# - SPEED 2: El proyectil viaja 2 celdas por tick (más rápido que los tanques).
+# - MOVE FORWARD: Indica al compilador y al runtime que este proyectil sube en pantalla
+#   (dy = -1 en la cuadrícula), es decir, va del jugador hacia los enemigos.
+# - MATRIX: Celda de 1x1 que representa visualmente el proyectil en el canvas.
+DEFINE SHAPE PLAYER_BULLET
+    TYPE BULLET
+    COLOR YELLOW
+    HP 1
+    SPEED 2
+    MOVE FORWARD
+    MATRIX
+        1
+END

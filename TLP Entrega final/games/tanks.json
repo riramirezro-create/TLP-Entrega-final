@@ -1,0 +1,122 @@
+{
+    "ENEMY_SCOUT": {
+        "matrix": [
+            [
+                1, 
+                0, 
+                1
+            ], 
+            [
+                1, 
+                1, 
+                1
+            ], 
+            [
+                0, 
+                1, 
+                0
+            ]
+        ], 
+        "color": "RED", 
+        "type": "ENEMY", 
+        "hp": 2, 
+        "move": "NONE", 
+        "speed": 1, 
+        "id": "ENEMY_SCOUT"
+    }, 
+    "PLAYER_TANK": {
+        "matrix": [
+            [
+                0, 
+                1, 
+                0
+            ], 
+            [
+                1, 
+                1, 
+                1
+            ], 
+            [
+                1, 
+                0, 
+                1
+            ]
+        ], 
+        "color": "GREEN", 
+        "type": "PLAYER", 
+        "hp": 5, 
+        "move": "NONE", 
+        "speed": 1, 
+        "id": "PLAYER_TANK"
+    }, 
+    "PLAYER_BULLET": {
+        "matrix": [
+            [
+                1
+            ]
+        ], 
+        "color": "YELLOW", 
+        "type": "BULLET", 
+        "hp": 1, 
+        "move": "FORWARD", 
+        "speed": 2, 
+        "id": "PLAYER_BULLET"
+    }, 
+    "EVENT_TARGET_SCORE": {
+        "score_target": 1000, 
+        "trigger": "TARGET_SCORE", 
+        "type": "EVENT", 
+        "id": "EVENT_TARGET_SCORE", 
+        "actions": [
+            {
+                "action": "SPAWN", 
+                "target": "FINAL_BOSS"
+            }
+        ]
+    }, 
+    "FINAL_BOSS": {
+        "matrix": [
+            [
+                1, 
+                1, 
+                0, 
+                1, 
+                1
+            ], 
+            [
+                1, 
+                1, 
+                1, 
+                1, 
+                1
+            ], 
+            [
+                0, 
+                1, 
+                1, 
+                1, 
+                0
+            ], 
+            [
+                1, 
+                1, 
+                1, 
+                1, 
+                1
+            ], 
+            [
+                1, 
+                0, 
+                1, 
+                0, 
+                1
+            ]
+        ], 
+        "color": "BLACK", 
+        "type": "BOSS", 
+        "hp": 25, 
+        "move": "NONE", 
+        "speed": 1, 
+        "id": "FINAL_BOSS"
+    }
+}
